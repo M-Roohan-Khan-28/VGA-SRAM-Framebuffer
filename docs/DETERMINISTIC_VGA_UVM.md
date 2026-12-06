@@ -1,7 +1,6 @@
-# Deterministic VGA UVM/SVA adapter — open review package
+# Deterministic VGA UVM/SVA adapter — accepted merged-source release
 
-The reusable environment is in [AMBA PR #18](https://github.com/M-Roohan-Khan-28/AMBA-Protocol-Verification/pull/18) at head
-`4ca72a17e0dca3ffed9edf5b65ffa025ee8740af`. Tested detached environment: `3afa2912076b6e7dadf6c958d444e2dc9a2a87f4`;
+The reusable environment merged through [AMBA PR #18](https://github.com/M-Roohan-Khan-28/AMBA-Protocol-Verification/pull/18). Tested detached merged environment: `cfa22d34d5a14caf25c6ffc0e613c6d6264f1fbd`; accepted evidence merged through [AMBA PR #19](https://github.com/M-Roohan-Khan-28/AMBA-Protocol-Verification/pull/19) at `29779900d27981199c23325c9977911227f8c7a8`;
 runner last-change `20c9eaa4d79209fb46323451be0783f1d8fe6df2`; inventory last-change
 `20c9eaa4d79209fb46323451be0783f1d8fe6df2`. The unchanged production VGA lock is `8e257d11b1964fe82d4d4f3c3192b6a315d3b93d`.
 This companion documentation does not change that RTL source pin.
@@ -48,9 +47,9 @@ two address-distinguishing patterns, all 256 bytes, all divider phases, current 
 previous / future writes, blanking, reset/write overlaps and recovery.
 These are procedural checks, not coverage percentages.
 
-[Immutable summary](https://github.com/M-Roohan-Khan-28/AMBA-Protocol-Verification/blob/4ca72a17e0dca3ffed9edf5b65ffa025ee8740af/reports/vga-uvm-2026-11-11/SUMMARY.md), [raw results](https://github.com/M-Roohan-Khan-28/AMBA-Protocol-Verification/blob/4ca72a17e0dca3ffed9edf5b65ffa025ee8740af/reports/vga-uvm-2026-11-11/run/results.json),
-[source/input hashes](https://github.com/M-Roohan-Khan-28/AMBA-Protocol-Verification/blob/4ca72a17e0dca3ffed9edf5b65ffa025ee8740af/reports/vga-uvm-2026-11-11/SOURCE_LOCKS.json), [wrapper exit](https://github.com/M-Roohan-Khan-28/AMBA-Protocol-Verification/blob/4ca72a17e0dca3ffed9edf5b65ffa025ee8740af/reports/vga-uvm-2026-11-11/wrapper.json),
-and [byte audit](https://github.com/M-Roohan-Khan-28/AMBA-Protocol-Verification/blob/4ca72a17e0dca3ffed9edf5b65ffa025ee8740af/reports/vga-uvm-2026-11-11/BYTE_AUDIT.json) record real commands, tools, seeds and
+[Immutable summary](https://github.com/M-Roohan-Khan-28/AMBA-Protocol-Verification/blob/29779900d27981199c23325c9977911227f8c7a8/reports/vga-uvm-merged-2026-11-28/SUMMARY.md), [raw results](https://github.com/M-Roohan-Khan-28/AMBA-Protocol-Verification/blob/29779900d27981199c23325c9977911227f8c7a8/reports/vga-uvm-merged-2026-11-28/run/results.json),
+[source/input hashes](https://github.com/M-Roohan-Khan-28/AMBA-Protocol-Verification/blob/29779900d27981199c23325c9977911227f8c7a8/reports/vga-uvm-merged-2026-11-28/REVIEWED_INPUT_MATCH.json), [wrapper exit](https://github.com/M-Roohan-Khan-28/AMBA-Protocol-Verification/blob/29779900d27981199c23325c9977911227f8c7a8/reports/vga-uvm-merged-2026-11-28/wrapper.json),
+and [byte audit](https://github.com/M-Roohan-Khan-28/AMBA-Protocol-Verification/blob/29779900d27981199c23325c9977911227f8c7a8/reports/vga-uvm-merged-2026-11-28/AUDIT_SUMMARY.md) record real commands, tools, seeds and
 all expected-negative/fault results. Five measured public-pin waveform figures
 and one **simulation-reconstructed frame** identify their exact raw inputs,
 time windows, renderer commands and hashes. Figure axes are relative to an
@@ -60,14 +59,14 @@ The image uses actual RGB samples multiplied by 17, not reference memory.
 ## Reproduce
 
 Use the qualified Questa 2025.2 / QUESTA_UVM-1.2.3 installation and ModelSim
-2020.1 portable configuration in the [full reproduction guide](https://github.com/M-Roohan-Khan-28/AMBA-Protocol-Verification/blob/4ca72a17e0dca3ffed9edf5b65ffa025ee8740af/reports/vga-uvm-2026-11-11/REPRODUCE.md).
-Choose unused short paths and keep the host awake:
+2020.1 portable configuration in the [full reproduction guide](https://github.com/M-Roohan-Khan-28/AMBA-Protocol-Verification/blob/29779900d27981199c23325c9977911227f8c7a8/reports/vga-uvm-merged-2026-11-28/REPRODUCE.md).
+The linked guide records the actual USB sparse-checkout preparation and exact invocation. The following shorter unused-path example is an adaptation, not an additional executed run. Use fresh paths and keep the host awake:
 
 ```powershell
 $python = 'C:\Users\CG\AppData\Local\Python\pythoncore-3.14-64\python.exe'
 git clone --config core.longpaths=true --config core.autocrlf=false https://github.com/M-Roohan-Khan-28/AMBA-Protocol-Verification.git C:\short\vga-uvm-source-new
-git -C C:\short\vga-uvm-source-new checkout --detach 3afa2912076b6e7dadf6c958d444e2dc9a2a87f4
-& $python C:\short\vga-uvm-source-new\scripts\run_vga_uvm.py --expected-env-sha 3afa2912076b6e7dadf6c958d444e2dc9a2a87f4 --output C:\short\vga-uvm-results-new
+git -C C:\short\vga-uvm-source-new checkout --detach cfa22d34d5a14caf25c6ffc0e613c6d6264f1fbd
+& $python C:\short\vga-uvm-source-new\scripts\run_vga_uvm.py --expected-env-sha cfa22d34d5a14caf25c6ffc0e613c6d6264f1fbd --output C:\short\vga-uvm-results-new
 if ($LASTEXITCODE -ne 0) { throw 'Required VGA milestone failed or was blocked' }
 ```
 
@@ -77,7 +76,7 @@ Original reference projects were jointly developed by M. Roohan Khan and Talib,
 per owner confirmation. Existing licences, notices, source history, artwork,
 attribution and all historical reports are preserved. `SOURCE_PROVENANCE.json`,
 `SOURCE_README.md` and `LICENSE_STATUS.md` remain unchanged. No blanket licence
-is assigned to inherited material. Both milestone PRs remain open and unmerged.
+is assigned to inherited material. The implementation, adapter-documentation and evidence PRs are merged normally. The [original review report](https://github.com/M-Roohan-Khan-28/AMBA-Protocol-Verification/blob/4ca72a17e0dca3ffed9edf5b65ffa025ee8740af/reports/vga-uvm-2026-11-11/SUMMARY.md) remains separate historical evidence.
 
 Functional coverage, constrained randomization and original licence-blocked
 advanced ALU/APB environments remain **NOT RUN**. There is no external SRAM bus,
